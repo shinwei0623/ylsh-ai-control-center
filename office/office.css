@@ -165,6 +165,15 @@ main { max-width: 1100px; margin: 0 auto; padding: 16px; }
   .seat.wide { grid-column: span 4; }
 }
 .seat { text-align: center; min-inline-size: 0; }
+.seat.empty .who { color: #b5a08c; font-weight: 650; }
+.seat.empty .role { color: #c9b8a4; }
+.seat.empty .ask { background: #fff; color: #8d735c; border-color: #e4d3c0; }
+.figure.vacant {
+  display: block;
+  border: 2px dashed #eadcc8;
+  border-radius: 40% 40% 18% 18%;
+  background: transparent;
+}
 .seat-open {
   display: flex;
   flex-direction: column;

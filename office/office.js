@@ -43,6 +43,10 @@ function bubbleLabel(state) {
   return state.sample ? `示意・${base}` : base;
 }
 
+function isSeated(state) {
+  return !state.sample && (state.status === "working" || state.status === "stuck");
+}
+
 function starkUrl() {
   try {
     const raw = localStorage.getItem("ylsh-stark-url") || "";
@@ -254,8 +258,9 @@ function renderRoom() {
     const unassigned = (board.tasks || []).filter((task) => !task.sample && !task.owner_id && task.status !== "done").length;
     boardNote.append(el("p", `有 ${unassigned} 件進行或卡住的事，任務板沒寫負責人。`, "note"));
   } else {
-    boardNote.append(el("p", "公開頁只看人數和誰在忙，不寫任務內容。", "note"));
+    boardNote.append(el("p", "公開頁只看誰在忙，不寫任務內容。", "note"));
   }
+  boardNote.append(el("p", "沒有進行中或卡住的工作，座位就空著。點名牌可以看已完成的事。", "note"));
   const photoNote = el("p", "定稿人物圖還沒放進來，座位先用服裝色。", "note");
   photoNote.id = "photo-note";
   photoNote.hidden = true;
@@ -266,17 +271,21 @@ function renderRoom() {
   ROWS.flat().forEach((id) => {
     const person = staffById.get(id);
     const state = stateFor(id);
-    const seat = el("div", null, wide.has(id) ? "seat wide" : "seat");
-    const bubble = el("p", null, `bubble ${state.status}${state.sample ? " sample" : ""}`);
-    const dot = el("span", null, "dot");
-    dot.setAttribute("aria-hidden", "true");
-    bubble.append(dot, document.createTextNode(bubbleLabel(state)));
+    const seated = isSeated(state);
+    const seat = el("div", null, `${wide.has(id) ? "seat wide" : "seat"}${seated ? "" : " empty"}`);
     const open = el("button", null, "seat-open");
     open.type = "button";
-    open.append(portrait(person), el("span", person.name, "who"), el("span", person.role, "role"));
+    open.append(seated ? portrait(person) : el("span", null, "figure vacant"), el("span", person.name, "who"), el("span", person.role, "role"));
     open.addEventListener("click", () => openPerson(person));
     const ask = askButton(`問 Stark：${person.name}`, questionForPerson(person, board.tasks || []));
-    seat.append(bubble, open, ask);
+    if (seated) {
+      const bubble = el("p", null, `bubble ${state.status}`);
+      const dot = el("span", null, "dot");
+      dot.setAttribute("aria-hidden", "true");
+      bubble.append(dot, document.createTextNode(bubbleLabel(state)));
+      seat.append(bubble);
+    }
+    seat.append(open, ask);
     seats.append(seat);
   });
   section.append(seats);
