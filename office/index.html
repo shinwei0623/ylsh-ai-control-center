@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4e2c0">
+  <meta name="description" content="宜蘭高中 AI 辦公室。公開頁只有人數與座位狀態。">
+  <title>AI 辦公室</title>
+  <link rel="icon" href="../icon.svg">
+  <link rel="stylesheet" href="office.css">
+</head>
+<body data-endpoint="office-public.json">
+  <header class="topbar">
+    <a class="textlink" href="../index.html">工作中心</a>
+    <h1>AI 辦公室</h1>
+    <button type="button" id="open-settings">Stark 連結</button>
+  </header>
+  <main>
+    <p id="banner" class="banner">正在讀取…</p>
+    <p id="error" class="error" hidden></p>
+    <section id="stuck" aria-labelledby="stuck-title"></section>
+    <section id="working" aria-labelledby="working-title"></section>
+    <section id="room" aria-label="辦公室座位"></section>
+    <details id="done"></details>
+  </main>
+  <footer id="legend"></footer>
+  <div id="copy-status" role="status"></div>
+  <dialog id="person" aria-labelledby="person-title" closedby="any">
+    <h1 id="person-title"></h1>
+    <div id="person-body"></div>
+    <button type="button" id="person-close" autofocus>關閉</button>
+  </dialog>
+  <dialog id="settings" aria-labelledby="settings-title" closedby="any">
+    <h1 id="settings-title">Stark 連結</h1>
+    <form id="settings-form">
+      <label for="stark-url">貼上跟 Stark 對話的網址。預設先不跳轉。</label>
+      <input id="stark-url" name="url" type="url" inputmode="url" autocomplete="off" placeholder="https://">
+      <p id="settings-error" class="error" hidden></p>
+      <div class="dialog-actions">
+        <button type="submit">儲存</button>
+        <button type="button" id="settings-clear">清空</button>
+        <button type="button" id="settings-close">關閉</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="office.js"></script>
+</body>
+</html>
