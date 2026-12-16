@@ -1,0 +1,9 @@
+{
+  "name": "ylsh-ai-control-center",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node office-app/server.mjs",
+    "test": "node --test office-app/parse.test.mjs"
+  }
+}
