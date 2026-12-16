@@ -1,0 +1,8 @@
+{
+  "routes": [
+    { "src": "/office-app(?:/.*)?$", "status": 404 },
+    { "src": "/cursor(?:/.*)?$", "status": 404 },
+    { "src": "/office/full$", "dest": "/api/full" },
+    { "handle": "filesystem" }
+  ]
+}
