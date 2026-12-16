@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "start": "node office-app/server.mjs",
-    "test": "node --test office-app/parse.test.mjs"
+    "test": "node --test office-app/parse.test.mjs office-app/board.test.mjs"
   }
 }

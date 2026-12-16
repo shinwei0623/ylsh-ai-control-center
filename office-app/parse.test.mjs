@@ -126,7 +126,10 @@ test("畫面腳本不會把資料寫進 HTML", () => {
 });
 
 test("伺服器不會把金鑰寫進回應", () => {
-  const source = readFileSync(new URL("./server.mjs", import.meta.url), "utf8");
-  assert.equal(source.includes("console.log(process.env.KNOWLEDGE_GITHUB_TOKEN"), false);
-  assert.equal(source.includes("cursor/identity.js"), true);
+  const server = readFileSync(new URL("./server.mjs", import.meta.url), "utf8");
+  const board = readFileSync(new URL("./board.mjs", import.meta.url), "utf8");
+  assert.equal(server.includes("console.log(process.env.KNOWLEDGE_GITHUB_TOKEN"), false);
+  assert.equal(board.includes("console.log(process.env.KNOWLEDGE_GITHUB_TOKEN"), false);
+  assert.equal(board.includes("cursor/identity.js"), true);
+  assert.equal(board.includes("KNOWLEDGE_GITHUB_TOKEN"), true);
 });
